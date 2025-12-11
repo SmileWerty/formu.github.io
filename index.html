@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Приклади HTML-форм</title>
+    <link rel="stylesheet" href="forms.css">
+</head>
+<body>
+
+<h1>Приклади HTML-форм та робота з JavaScript</h1>
+
+<p>
+    На цій сторінці наведено приклади всіх основних елементів форм, а також приклад,
+    де дані з форми використовуються у JavaScript-функції.
+</p>
+
+<hr>
+
+<h2>1. Текстові поля</h2>
+
+<form>
+    <label>Ваше ім'я:</label><br>
+    <input type="text" name="username" size="30" maxlength="20"><br><br>
+
+    <label>Пароль:</label><br>
+    <input type="password" name="password" size="30" maxlength="20"><br><br>
+</form>
+
+<hr>
+
+<h2>2. Прапорці (checkbox)</h2>
+
+<form>
+    <p>Оберіть мови, які ви знаєте:</p>
+
+    <label><input type="checkbox" name="lang" value="ukrainian" checked> Українська</label><br>
+    <label><input type="checkbox" name="lang" value="english"> Англійська</label><br>
+    <label><input type="checkbox" name="lang" value="german"> Німецька</label><br>
+</form>
+
+<hr>
+
+<h2>3. Перемикачі (radio)</h2>
+
+<form>
+    <p>Оберіть стать:</p>
+
+    <label><input type="radio" name="gender" value="male"> Чоловіча</label><br>
+    <label><input type="radio" name="gender" value="female"> Жіноча</label><br>
+    <label><input type="radio" name="gender" value="other"> Інше</label><br>
+</form>
+
+<hr>
+
+<h2>4. Списки (select)</h2>
+
+<form>
+    <p>Оберіть місто:</p>
+
+    <select name="city" size="1">
+        <option value="kyiv" selected>Київ</option>
+        <option value="lviv">Львів</option>
+        <option value="odesa">Одеса</option>
+    </select>
+
+    <br><br>
+
+    <p>Список з множинним вибором:</p>
+
+    <select name="fruits" size="4" multiple>
+        <option value="apple" selected>Яблуко</option>
+        <option value="banana">Банан</option>
+        <option value="orange">Апельсин</option>
+        <option value="kiwi">Ківі</option>
+    </select>
+</form>
+
+<hr>
+
+<h2>5. Багаторядкове поле (textarea)</h2>
+
+<form>
+    <textarea name="message" cols="40" rows="5" placeholder="Введіть повідомлення..."></textarea>
+</form>
+
+<hr>
+
+<h2>6. Поле для файлів</h2>
+
+<form>
+    <input type="file" name="upload">
+</form>
+
+<hr>
+
+<h2>7. Кнопки</h2>
+
+<form>
+    <input type="submit" value="Відправити форму">
+    <input type="reset" value="Очистити форму">
+    <input type="button" value="Просто кнопка">
+</form>
+
+<br>
+
+<button type="button">Кнопка через тег &lt;button&gt;</button>
+
+<hr>
+
+<h2>8. Форма з JavaScript-функцією</h2>
+
+<p>Введіть два числа — JavaScript виконає обчислення.</p>
+
+<form onsubmit="calculate(); return false;">
+    <label>Число 1:</label><br>
+    <input type="number" id="num1"><br><br>
+
+    <label>Число 2:</label><br>
+    <input type="number" id="num2"><br><br>
+
+    <input type="submit" value="Обчислити">
+</form>
+
+<p id="result" class="output"></p>
+
+<script>
+function calculate() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+
+    let sum = a + b;
+
+    document.getElementById("result").innerText =
+        "Результат додавання: " + sum;
+}
+</script>
+
+</body>
+</html>
